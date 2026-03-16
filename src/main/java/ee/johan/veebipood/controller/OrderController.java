@@ -2,16 +2,14 @@ package ee.johan.veebipood.controller;
 
 import ee.johan.veebipood.dto.OrderRowDto;
 import ee.johan.veebipood.entity.Order;
-import ee.johan.veebipood.entity.OrderRow;
 import ee.johan.veebipood.repository.OrderRepository;
 import ee.johan.veebipood.service.OrderService;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = {"http://localhost:4200", "https://java-veebipood-front.onrender.com"})
 @RestController
 @RequiredArgsConstructor
 public class OrderController {
