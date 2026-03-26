@@ -1,6 +1,7 @@
 package ee.johan.veebipood.controller;
 
 import ee.johan.veebipood.dto.OrderRowDto;
+import ee.johan.veebipood.dto.ParcelMachine;
 import ee.johan.veebipood.entity.Order;
 import ee.johan.veebipood.repository.OrderRepository;
 import ee.johan.veebipood.service.OrderService;
@@ -31,5 +32,10 @@ public class OrderController {
     public List<Order> deleteOrder(@PathVariable Long id) {
         orderRepository.deleteById(id);
         return orderRepository.findAll();
+    }
+
+    @GetMapping("parcelMachines")
+    public List<ParcelMachine> getParcelMachines(@RequestParam String country) {
+        return orderService.getParcelMachines(country);
     }
 }

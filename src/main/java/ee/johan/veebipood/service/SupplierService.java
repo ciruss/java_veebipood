@@ -12,7 +12,7 @@ import java.util.List;
 @Service
 public class SupplierService {
 
-    private RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate = new RestTemplate();
 
     public List<Supplier1Product> getSupplier1Products() {
         String url = "https://fakestoreapi.com/products";

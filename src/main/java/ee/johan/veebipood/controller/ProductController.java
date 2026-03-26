@@ -3,6 +3,8 @@ package ee.johan.veebipood.controller;
 import ee.johan.veebipood.entity.Product;
 import ee.johan.veebipood.repository.ProductRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,16 +23,17 @@ public class ProductController {
 
     // default localhost:8080
     @GetMapping("products/admin")
-    public List<Product> getAdminProducts() {
-        return productRepository.findAll();
+    public List<Product> getAdminProducts(@RequestParam String searchTerm) {
+        return productRepository.findByNameContainsIgnoreCaseOrderByIdAsc(searchTerm);
     }
 
+    // Pageable --> automaatselt sellised parameetrid nagu page-1   size=10     sort=id,asc
     @GetMapping("products")
-    public List<Product> getProducts(@RequestParam(required = false) Long categoryId) {
+    public Page<Product> getProducts(@RequestParam(required = false) Long categoryId, Pageable pageable) {
         if (categoryId == null) {
-            return productRepository.findByActiveTrue();
+            return productRepository.findByActiveTrue(pageable);
         } else {
-            return productRepository.findByCategoryIdAndActiveTrue(categoryId);
+            return productRepository.findByCategoryIdAndActiveTrue(pageable, categoryId);
         }
     }
 
