@@ -1,5 +1,6 @@
 package ee.johan.veebipood.entity;
 
+import ee.johan.veebipood.dto.PaymentState;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,4 +30,6 @@ public class Order {
 
     @ManyToOne
     private Person person;
+
+    private PaymentState paymentState;
 }

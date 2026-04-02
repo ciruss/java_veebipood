@@ -2,6 +2,8 @@ package ee.johan.veebipood.service;
 
 import ee.johan.veebipood.dto.Supplier1Product;
 import ee.johan.veebipood.dto.Supplier2Product;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -9,10 +11,12 @@ import org.springframework.web.client.RestTemplate;
 import java.util.Arrays;
 import java.util.List;
 
+@Log4j2
 @Service
+@RequiredArgsConstructor
 public class SupplierService {
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
 
     public List<Supplier1Product> getSupplier1Products() {
         String url = "https://fakestoreapi.com/products";
