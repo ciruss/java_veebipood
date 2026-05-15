@@ -2,19 +2,21 @@ package ee.johan.veebipood.controller;
 
 import ee.johan.veebipood.entity.Product;
 import ee.johan.veebipood.repository.ProductRepository;
-import lombok.AllArgsConstructor;
+import ee.johan.veebipood.service.CacheService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
-@CrossOrigin(origins = {"http://localhost:4200", "https://java-veebipood-front.onrender.com"})
 @RestController
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ProductController {
 
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
+    private final CacheService cacheService;
 
 //    @Autowired
 //    public ProductController(ProductRepository productRepository) {
@@ -38,8 +40,8 @@ public class ProductController {
     }
 
     @GetMapping("products/{id}")
-    public Product getOneProduct(@PathVariable Long id) {
-        return productRepository.findById(id).orElseThrow();
+    public Product getOneProduct(@PathVariable Long id) throws ExecutionException {
+        return cacheService.getProduct(id);
     }
 
     @PostMapping("products")
@@ -53,6 +55,7 @@ public class ProductController {
     // localhost:8080/products/1
     @DeleteMapping("products/{id}")
     public List<Product> deleteProduct(@PathVariable Long id) {
+        cacheService.deleteFromCache(id);
         productRepository.deleteById(id);
         return productRepository.findAll();
     }
@@ -69,6 +72,7 @@ public class ProductController {
         if (product.getId() == null) {
             throw new RuntimeException("Cannot add product without ID");
         }
+        cacheService.updateProduct(product);
         return productRepository.save(product);
     }
 
@@ -76,6 +80,7 @@ public class ProductController {
     public List<Product> updateProductActiveState(@RequestParam Long id) {
         Product product = productRepository.findById(id).orElseThrow();
         product.setActive(!product.isActive());
+        cacheService.updateProduct(product);
         productRepository.save(product);
 
         return productRepository.findAll();

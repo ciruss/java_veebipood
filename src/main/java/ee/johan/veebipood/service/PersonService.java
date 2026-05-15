@@ -22,14 +22,11 @@ public class PersonService {
     private final EstonianPersonalCodeValidator validator = new EstonianPersonalCodeValidator();
 
     public Person savePerson(Person person) {
-        if (person.getId() != null) {
-            throw new RuntimeException("Cannot signup with ID");
-        }
         if (person.getEmail() == null) {
-            throw new RuntimeException("Cannot signup without email");
+            throw new RuntimeException("Person cannot be without email");
         }
         if (person.getPassword() == null || person.getPassword().isBlank()) {
-            throw new RuntimeException("Cannot signup without password");
+            throw new RuntimeException("Person cannot be without password");
         }
         if (!PATTERN.matcher(person.getEmail()).matches()) {
             throw new RuntimeException("Invalid email");
